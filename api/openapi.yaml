@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: Wrenfold Loans
+  version: 3.4.0
+paths:
+  /loans/checkout:
+    post:
+      operationId: checkout
+      responses:
+        '200':
+          description: The new loan
+  /reports:
+    $ref: 'reports.yaml#/paths/~1reports'

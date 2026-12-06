@@ -1,0 +1,9 @@
+loans:
+  datasource:
+    url: ${LOANS_DB_URL}
+    password: ${DB_PASSWORD}
+  notify:
+    email: ${NOTIFY_EMAIL}
+  desk:
+    opening-hour: 9
+    closing-hour: 18

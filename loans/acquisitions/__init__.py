@@ -1,0 +1,1 @@
+"""Acquisitions: Buys new stock."""

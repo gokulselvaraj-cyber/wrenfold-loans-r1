@@ -1,0 +1,4 @@
+member_id,full_name,email,branch_code
+M00001,Ama Mensah,ama.mensah@example.com,NORTH
+M00002,Theo Lind,theo.lind@example.com,SOUTH
+M00003,Priya Nair,priya.nair@example.com,EAST

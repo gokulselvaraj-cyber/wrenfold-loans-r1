@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package wrenfold.notices;
+
+message Notice {
+  required string member_id = 1;
+  optional string item_id = 2;
+  extensions 100 to 199;
+}
+
+extend Notice {
+  optional string channel = 100;
+}
