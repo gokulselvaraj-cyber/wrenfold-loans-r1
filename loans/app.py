@@ -24,6 +24,7 @@ from loans.bookclubs.api import router as bookclubs_router
 from loans.shop.api import router as shop_router
 from loans.outreach.api import router as outreach_router
 from loans.rotation.api import router as rotation_router
+from loans.events import reports_router
 
 app = FastAPI(title="Wrenfold Loans")
 app.include_router(loans_router, prefix="/loans")
@@ -49,3 +50,4 @@ app.include_router(bookclubs_router, prefix="/bookclubs")
 app.include_router(shop_router, prefix="/shop")
 app.include_router(outreach_router, prefix="/outreach")
 app.include_router(rotation_router, prefix="/rotation")
+app.include_router(reports_router)

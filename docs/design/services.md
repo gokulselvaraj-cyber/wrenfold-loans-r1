@@ -6,7 +6,7 @@ ReminderService is a REST service that other teams call to send overdue reminder
 
 ## Study rooms
 
-A study-room booking lasts at most 4 hours.
+A study-room booking lasts at most 2 hours.
 
 ## Fines
 

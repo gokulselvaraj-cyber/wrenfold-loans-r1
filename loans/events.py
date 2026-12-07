@@ -1,8 +1,9 @@
 """Circulation events raised by the desk terminals."""
-import importlib
 import os
 
 from fastapi import APIRouter
+
+from loans.channels import email as email_channel
 
 reports_router = APIRouter(prefix="/reports")
 
@@ -11,8 +12,9 @@ support_contact = "pat@example.com"
 
 class DeskEvents:
     def dispatch(self, event):
-        handler = getattr(self, f"on_{event.kind}")
-        return handler(event)
+        if event.kind == "checkout":
+            return self.on_checkout(event)
+        return self.on_return(event)
 
     def on_checkout(self, event):
         return {"event": "checkout", "item": event.item_id}
@@ -22,11 +24,11 @@ class DeskEvents:
 
 
 def load_channel(name):
-    return importlib.import_module(f"loans.channels.{name}")
+    return email_channel
 
 
 def regional_db_url(region):
-    return os.environ[f"{region.upper()}_DB_URL"]
+    return os.environ["REGIONAL_DB_URL"]
 
 
 @reports_router.get("/daily")
